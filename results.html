@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Deloitte Experience Agent Results</title>
+    <link rel="stylesheet" href="results.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <div>
+          <h1>Saved Deloitte Matches</h1>
+          <p id="summary">Loading saved scan...</p>
+        </div>
+        <div class="actions">
+          <label class="import-button">
+            Import CSV
+            <input id="importCsv" type="file" accept=".csv,text/csv">
+          </label>
+          <button id="exportCsv" type="button">Export CSV</button>
+          <button id="clearResults" type="button">Clear</button>
+        </div>
+      </header>
+
+      <section class="filters">
+        <input id="search" type="search" placeholder="Search title, location, experience">
+        <div class="filter-row" aria-label="Fit filters">
+          <button type="button" class="filter-chip is-active" data-fit="all">All</button>
+          <button type="button" class="filter-chip" data-fit="best">Best</button>
+          <button type="button" class="filter-chip" data-fit="good">Good</button>
+          <button type="button" class="filter-chip" data-fit="maybe">Maybe</button>
+          <button type="button" class="filter-chip" data-fit="avoid">Avoid</button>
+        </div>
+        <div class="filter-row filter-row--options">
+          <label><input id="onlyZeroStart" type="checkbox"> Only 0-x</label>
+          <label><input id="onlyCheckJd" type="checkbox"> Only Check JD</label>
+          <label><input id="hideSenior" type="checkbox" checked> Hide senior titles</label>
+          <label><input id="hideNonTech" type="checkbox" checked> Hide non-tech</label>
+        </div>
+      </section>
+
+      <section id="empty" class="empty" hidden>
+        No saved scan found. Run “Scan all pages” from the Deloitte listing page first.
+      </section>
+
+      <table class="results" aria-label="Saved Deloitte job matches">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Fit</th>
+            <th>Location</th>
+            <th>Experience</th>
+            <th>Reason</th>
+            <th>Evidence</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </main>
+    <script src="results.js"></script>
+  </body>
+</html>

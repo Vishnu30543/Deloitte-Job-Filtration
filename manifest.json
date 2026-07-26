@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Deloitte Experience Agent",
+  "version": "0.1.10",
+  "description": "Adds experience badges and filters to the Deloitte South Asia careers listing.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://southasiacareers.deloitte.com/go/Deloitte-India/718244/*",
+        "https://southasiacareers.deloitte.com/go/Deloitte-India/718244"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://southasiacareers.deloitte.com/go/*",
+    "https://southasiacareers.deloitte.com/job/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["results.html", "results.css", "results.js"],
+      "matches": ["https://southasiacareers.deloitte.com/*"]
+    }
+  ]
+}
